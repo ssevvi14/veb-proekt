@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="log-header">
+        <img src="загруженное.png" alt="">
+        <p>Вкус и уют</p>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="recipes.html">Рецепты</a>
+        <a href="compilations.html">Подборки</a>
+        <a href="personalaccount.html">Личный кабинет</a>
+      </nav>
+      <div class="indicator">
+        <a href="personalaccount.html"> <img src="профиль.png"> </a>
+      </div>
+    </header>
+    <main class="account-main">
+      <div class="account-container">
+        <h1 class="account-title">Личный кабинет</h1>
+        <p class="account-subtitle">Здесь ваши любимые рецепты, подборки и настройки.</p>
+
+        <div class="account-layout">
+          <aside class="profile-card">
+            <div class="profile-card_user">
+              <div class="profile-avatar"> <img src="профиль.png"> </div>
+              <div>
+                <div class="profile-name">Любитель вкусного</div>
+                <div class="profile-email">sweetstasty@mail.ru</div>
+              </div>
+            </div>
+
+            <nav class="profile-menu">
+              <a href="personalaccount.html" class="profile-menu_item active">
+                <span class="profile-menu_icon">♡</span> Избранное
+              </a>
+              <a href="compilations.html" class="profile-menu_item">
+                <span class="profile-menu_icon">▤</span> Мои подборки
+              </a>
+              <a href="#" class="profile-menu_item">
+                <span class="profile-menu_icon">+</span> Добавить рецепт
+              </a>
+            </nav>
+          </aside>
+
+          <div class="account-content">
+
+            <section class="kitchen-banner">
+              <div class="kitchen-banner_text">
+                <div class="kitchen-banner_label">Ваша кухня</div>
+                <h2>Вы пока ничего не готовили — самое время начать!</h2>
+                <p>На сегодня три идеи — все уже в избранном.</p>
+              </div>
+              <a href="recipes.html" class="btn-olive">Найти рецепт →</a>
+            </section>
+
+            <div class="fav-header">
+              <div class="fav-header_left">
+                <h2>Избранное</h2>
+                <span class="fav-count">0 рецептов</span>
+              </div>
+              <!-- <button class="fav-sort" type="button">Сначала новые ⌄</button> -->
+            </div>
+            <div class="fav-grid" id="favGrid"></div>
+
+            <section class="new-recipe-form hidden" id="newRecipeForm">
+              <div class="new-recipe-form_header">
+                <h2>Новый рецепт</h2>
+                <button type="button" class="new-recipe-form_close" id="closeFormBtn">×</button>
+              </div>
+
+              <div class="new-recipe-form_body">
+                <label>Название</label>
+                <input type="text" id="recipeTitle" placeholder="Введите название рецепта">
+
+                <label>Фото</label>
+                <div class="new-recipe-form_upload">
+                  ⬆ Перетащите фото сюда или выберите файл
+                  <input type="file" id="recipeImage" accept="image/*">
+                </div>
+
+                <label>Описание</label>
+                <textarea id="recipeDesc" placeholder="Кратко опишите рецепт"></textarea>
+
+                <div class="new-recipe-form_row">
+                  <div>
+                    <label>Категория</label>
+                    <select id="recipeCategory">
+                      <option>Выберите категорию</option>
+                      <option>Завтраки</option>
+                      <option>Супы</option>
+                      <option>Салаты</option>
+                      <option>Основные блюда</option>
+                      <option>Десерты</option>
+                      <option>Закуски</option>
+                      <option>Напитки</option>
+                      <option>Выпечка</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Время, мин</label>
+                    <input type="number" id="recipeTime" placeholder="Например, 30">
+                  </div>
+                  <div>
+                    <label>Порции</label>
+                    <input type="number" id="recipePortions" placeholder="Например, 4">
+                  </div><br>
+
+                </div>
+                <div>
+                  <label>Калорийность</label>
+                  <input type="number" id="recipeCalories" placeholder="Например, 250">
+                </div>
+                <div>
+                  <label>Сложность приготовления</label>
+                  <label>Сложность</label>
+                  <select id="recipeDifficulty">
+                    <option>Любая</option>
+                    <option>Простая</option>
+                    <option>Сложная</option>
+                  </select>
+                </div>
+
+                <label>Ингредиенты</label>
+                <div class="new-recipe-form_ingredient">
+                  <input type="text" placeholder="Кол-во">
+                  <input type="text" placeholder="Ед.">
+                  <input type="text" placeholder="Название ингредиента">
+                  <button type="button" class="ingredient-add">+</button>
+                </div>
+
+                <label>Шаги</label>
+                <textarea id="recipeStep" placeholder="Опишите первый шаг"></textarea>
+                <div class="new-recipe-form_step-buttons">
+                  <button type="button">+ Фото</button>
+                  <button type="button">+ Шаг</button>
+                </div>
+              </div>
+
+              <div class="new-recipe-form_footer">
+                <button type="button" class="new-recipe-form_save-draft">Сохранить черновик</button>
+                <button type="button" class="new-recipe-form_publish" id="publishRecipeBtn">Опубликовать</button>
+              </div>
+            </section>
+
+            <div class="subscription-bar">
+              <div class="subscription-bar_left">
+                <span class="subscription-icon">✉</span>
+                <span class="subscription-title">Рецепт недели на почту</span>
+              </div>
+              <button class="btn-outline" type="button">Настроить подписку</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="footer-bottom">
+      <div class="columns">
+        <div class="col">
+          <h4>О ПРОЕКТЕ</h4>
+          <div class="about">Вкус и уют</div>
+          <a>Простые рецепты для тех, кто любит готовить и собирать близких за столом.</a>
+        </div>
+        <div class="col">
+          <h4>РАЗДЕЛЫ</h4>
+          <a>Главная</a>
+          <a>Рецепты</a>
+          <a>Подборки</a>
+        </div>
+        <div class="col">
+          <h4>СОЦСЕТИ</h4>
+          <a>Telegram</a>
+          <a>Вконтакте</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</body>
+
+</html>

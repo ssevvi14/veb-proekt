@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <div class="log-header">
+                <img src="загруженное.png" alt="">
+                <p>Вкус и уют</p>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="recipes.html">Рецепты</a>
+                <a href="compilations.html">Подборки</a>
+                <a href="personalaccount.html">Личный кабинет</a>
+            </nav>
+            <div class="indicator">
+                <a href="personalaccount.html"> <img src="профиль.png"> </a>
+            </div>
+        </header>
+        <main>
+            <div class="account-container">
+                <h1 class="account-title">Каталог рецептов</h1>
+                <p class="account-subtitle">От быстрого завтрака до воскресного обеда — найдите своё блюдо.</p>
+            </div>
+
+            <div class="container">
+                <aside class="sidebar">
+                    <h3 class="filter-title">Категории</h3>
+                    <label><input type="checkbox" class="checkbox"> Завтраки</label>
+                    <label><input type="checkbox" class="checkbox"> Выпечка</label>
+                    <label><input type="checkbox" class="checkbox"> Супы</label>
+                    <label><input type="checkbox" class="checkbox"> Десерты</label>
+                    <label><input type="checkbox" class="checkbox"> Салаты</label>
+                    <label><input type="checkbox" class="checkbox"> Закуски</label>
+                    <label><input type="checkbox" class="checkbox"> Основные блюда</label>
+                    <label><input type="checkbox" class="checkbox"> Напитки</label>
+
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Время готовки</h3>
+                        <label><input type="checkbox" class="checkbox"> До 20 минут</label>
+                        <label><input type="checkbox" class="checkbox"> До 40 минут</label>
+                        <label><input type="checkbox" class="checkbox"> До 60 минут</label>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Сложность</h3>
+                        <label><input type="checkbox" class="checkbox"> Любая</label>
+                        <label><input type="checkbox" class="checkbox"> Простая</label>
+                        <label><input type="checkbox" class="checkbox"> Сложная</label>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Калорийность</h3>
+                        <label><input type="checkbox" class="checkbox"> До 300 ккал</label>
+                        <label><input type="checkbox" class="checkbox"> 300–500 ккал</label>
+                        <label><input type="checkbox" class="checkbox"> Более 500 ккал</label>
+                    </div>
+
+                    <button class="btn">Сбросить всё</button>
+                </aside>
+
+                <div class="gridi">
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img class="grid_img" src="курица.jpg" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Основные блюда</div>
+                            <h3 class="grid_title">Курица с лимоном и розмарином</h3>
+                            <div class="grid_time">⏱ 55 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img class="grid_img" src="за 20 минут галвная.jpg" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Ужин</div>
+                            <h3 class="grid_title">Паста с грибами и тимьяном</h3>
+                            <div class="grid_time">⏱ 20 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img class="grid_img" src="Салат с нутом и огурцом.jpg" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Салаты</div>
+                            <h3 class="grid_title">Салат с нутом и огурцом</h3>
+                            <div class="grid_time">⏱ 15 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img class="grid_img" src="шакшука с томатами.png" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Завтрак</div>
+                            <h3 class="grid_title">Шакушка с томатами</h3>
+                            <div class="grid_time">⏱ 25 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img src="тыквенный суп.jpg" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Супы</div>
+                            <h3 class="grid_title">Тыквенный крем-суп</h3>
+                            <div class="grid_time">⏱ 40 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img src="детям главная.jpg" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Завтрак</div>
+                            <h3 class="grid_title">Сырники со сметаной</h3>
+                            <div class="grid_time">⏱ 30 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img src="тост с авокадо и яйцом.webp" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Завтраки</div>
+                            <h3 class="grid_title">Тост с авокадо и яйцом</h3>
+                            <div class="grid_time">⏱ 15 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img src="лосось с запеченными овощами.webp" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Основные блюда</div>
+                            <h3 class="grid_title">Лосось с запечёнными овощами</h3>
+                            <div class="grid_time">⏱ 35 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+                    <article class="grid">
+                        <div class="grid_img-wrap">
+                            <img src="запеценная цветная капуста.jpeg" alt="">
+                            <button class="card_heart">♡</button>
+                        </div>
+                        <div class="grid_body">
+                            <div class="grid_category">Закуски</div>
+                            <h3 class="grid_title">Запечённая цветная капуста</h3>
+                            <div class="grid_time">⏱ 35 мин</div>
+                            <div class="grid_calories">250кк</div>
+                            <div class="grid_difficulty">Сложная</div>
+                        </div>
+                    </article>
+                </div>
+                <div class="pagination">
+                    <span class="page active">1</span>
+                    <span class="page">2</span>
+                    <span class="page">3</span>
+                    <span class="page">4</span>
+                    <span class="page">5</span>
+                    <span class="page more">Далее →</span>
+                </div>
+            </div>
+        </main>
+</body>
+<div class="footer-bottom">
+    <div class="columns">
+        <div class="col">
+            <h4>О ПРОЕКТЕ</h4>
+            <div class="about">Вкус и уют</div>
+            <a>Простые рецепты для тех, кто любит готовить и собирать близких за столом.</a>
+        </div>
+        <div class="col">
+            <h4>РАЗДЕЛЫ</h4>
+            <a>Главная</a>
+            <a>Рецепты</a>
+            <a>Подборки</a>
+        </div>
+        <div class="col">
+            <h4>СОЦСЕТИ</h4>
+            <a>Telegram</a>
+            <a>Вконтакте</a>
+        </div>
+    </div>
+    <div class="divider"></div>
+</div>
+</div>
+</div>
+
+</html>
