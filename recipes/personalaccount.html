@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personal</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -32,7 +33,7 @@
 
         <div class="account-layout">
           <aside class="profile-card">
-            <div class="profile-card__user">
+            <div class="profile-card_user">
               <div class="profile-avatar"> <img src="профиль.png"> </div>
               <div>
                 <div class="profile-name">Любитель вкусного</div>
@@ -41,23 +42,14 @@
             </div>
 
             <nav class="profile-menu">
-              <a href="#" class="profile-menu__item">
-                <span class="profile-menu__icon">👤</span> Мой профиль
+              <a href="personalaccount.html" class="profile-menu_item active">
+                <span class="profile-menu_icon">♡</span> Избранное
               </a>
-              <a href="#" class="profile-menu__item active">
-                <span class="profile-menu__icon">♡</span> Избранное
+              <a href="compilations.html" class="profile-menu_item">
+                <span class="profile-menu_icon">▤</span> Мои подборки
               </a>
-              <a href="compilations.html" class="profile-menu__item">
-                <span class="profile-menu__icon">▤</span> Мои подборки
-              </a>
-              <a href="#" class="profile-menu__item">
-                <span class="profile-menu__icon">⚙</span> Настройки
-              </a>
-              <a href="#" class="profile-menu__item">
-                <span class="profile-menu__icon">+</span> Добавить рецепт
-              </a>
-              <a href="#" class="profile-menu__item profile-menu__item--logout">
-                <span class="profile-menu__icon">↪</span> Выйти
+              <a href="#" class="profile-menu_item">
+                <span class="profile-menu_icon">+</span> Добавить рецепт
               </a>
             </nav>
           </aside>
@@ -65,8 +57,8 @@
           <div class="account-content">
 
             <section class="kitchen-banner">
-              <div class="kitchen-banner__text">
-                <div class="kitchen-banner__label">Ваша кухня</div>
+              <div class="kitchen-banner_text">
+                <div class="kitchen-banner_label">Ваша кухня</div>
                 <h2>Вы пока ничего не готовили — самое время начать!</h2>
                 <p>На сегодня три идеи — все уже в избранном.</p>
               </div>
@@ -74,50 +66,96 @@
             </section>
 
             <div class="fav-header">
-              <div class="fav-header__left">
+              <div class="fav-header_left">
                 <h2>Избранное</h2>
-                <span class="fav-count">3 рецепта</span>
+                <span class="fav-count">0 рецептов</span>
               </div>
-              <button class="fav-sort" type="button">Сначала новые ⌄</button>
+              <!-- <button class="fav-sort" type="button">Сначала новые ⌄</button> -->
             </div>
+            <div class="fav-grid" id="favGrid"></div>
 
-            <div class="gridi">
-              <article class="grid">
-                <div class="grid_img-wrap">
-                  <img src="курица.jpg" alt="Курица с лимоном и розмарином">
-                  <button class="card_heart">♡</button>
+            <section class="new-recipe-form hidden" id="newRecipeForm">
+              <div class="new-recipe-form_header">
+                <h2>Новый рецепт</h2>
+                <button type="button" class="new-recipe-form_close" id="closeFormBtn">×</button>
+              </div>
+
+              <div class="new-recipe-form_body">
+                <label>Название</label>
+                <input type="text" id="recipeTitle" placeholder="Введите название рецепта">
+
+                <label>Фото</label>
+                <div class="new-recipe-form_upload">
+                  ⬆ Перетащите фото сюда или выберите файл
+                  <input type="file" id="recipeImage" accept="image/*">
                 </div>
-                <div class="grid_body">
-                  <div class="grid_category">Основные блюда</div>
-                  <h3 class="grid_title">Курица с лимоном и розмарином</h3>
-                  <div class="grid_time">⏱ 55 мин</div>
+
+                <label>Описание</label>
+                <textarea id="recipeDesc" placeholder="Кратко опишите рецепт"></textarea>
+
+                <div class="new-recipe-form_row">
+                  <div>
+                    <label>Категория</label>
+                    <select id="recipeCategory">
+                      <option>Выберите категорию</option>
+                      <option>Завтраки</option>
+                      <option>Супы</option>
+                      <option>Салаты</option>
+                      <option>Основные блюда</option>
+                      <option>Десерты</option>
+                      <option>Закуски</option>
+                      <option>Напитки</option>
+                      <option>Выпечка</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Время, мин</label>
+                    <input type="number" id="recipeTime" placeholder="Например, 30">
+                  </div>
+                  <div>
+                    <label>Порции</label>
+                    <input type="number" id="recipePortions" placeholder="Например, 4">
+                  </div><br>
+
                 </div>
-              </article>
-              <article class="grid">
-                <div class="grid_img-wrap">
-                  <img src="за 20 минут галвная.jpg" alt="Паста с грибами и тимьяном">
-                  <button class="card_heart">♡</button>
+                <div>
+                  <label>Калорийность</label>
+                  <input type="number" id="recipeCalories" placeholder="Например, 250">
                 </div>
-                <div class="grid_body">
-                  <div class="grid_category">Основные блюда</div>
-                  <h3 class="grid_title">Паста с грибами и тимьяном</h3>
-                  <div class="grid_time">⏱ 20 мин</div>
+                <div>
+                  <label>Сложность приготовления</label>
+                  <label>Сложность</label>
+                  <select id="recipeDifficulty">
+                    <option>Любая</option>
+                    <option>Простая</option>
+                    <option>Сложная</option>
+                  </select>
                 </div>
-              </article>
-              <article class="grid">
-                <div class="grid_img-wrap">
-                  <img class="grid_img" src="Салат с нутом и огурцом.jpg" alt="Салат с нутом и огурцом">
-                  <button class="card_heart">♡</button>
+
+                <label>Ингредиенты</label>
+                <div class="new-recipe-form_ingredient">
+                  <input type="text" placeholder="Кол-во">
+                  <input type="text" placeholder="Ед.">
+                  <input type="text" placeholder="Название ингредиента">
+                  <button type="button" class="ingredient-add">+</button>
                 </div>
-                <div class="grid_body">
-                  <div class="grid_category">САЛАТЫ</div>
-                  <h3 class="grid_title">Салат с нутом и огурцом</h3>
-                  <div class="grid_time">⏱ 15 мин</div>
+
+                <label>Шаги</label>
+                <textarea id="recipeStep" placeholder="Опишите первый шаг"></textarea>
+                <div class="new-recipe-form_step-buttons">
+                  <button type="button">+ Фото</button>
+                  <button type="button">+ Шаг</button>
                 </div>
-              </article>
-            </div>
+              </div>
+
+              <div class="new-recipe-form_footer">
+                <button type="button" class="new-recipe-form_save-draft">Сохранить черновик</button>
+                <button type="button" class="new-recipe-form_publish" id="publishRecipeBtn">Опубликовать</button>
+              </div>
+            </section>
+
             <div class="subscription-bar">
-              <div class="subscription-bar__left">
+              <div class="subscription-bar_left">
                 <span class="subscription-icon">✉</span>
                 <span class="subscription-title">Рецепт недели на почту</span>
               </div>
@@ -147,7 +185,6 @@
           <a>Вконтакте</a>
         </div>
       </div>
-      <div class="divider"></div>
     </div>
   </div>
   </div>
